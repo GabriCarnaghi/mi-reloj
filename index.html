@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Retro Clock XL</title>
+    <title>Retro Clock Luxe XL</title>
     <style>
         body { 
             background: #000; 
@@ -22,17 +22,20 @@
         
         .clock { 
             display: flex; 
-            gap: 10px; /* Espacio mínimo entre horas y minutos */
-            width: 95%; /* Ocupa casi todo el ancho */
+            gap: 2vw; /* SEPARACIÓN MEJORADA (un 2% del ancho) */
+            width: 95%; /* Mantenemos casi todo el ancho */
             justify-content: center;
         }
 
         .card { 
             background: #111; 
             width: 45%; /* Cada tarjeta ocupa casi la mitad */
-            height: 80vh; /* Ocupa casi todo el alto */
+            height: 80vh; /* Mantenemos la altura masiva */
             border-radius: 15px; 
-            font-size: 45vw; /* Tamaño de fuente masivo basado en el ancho */
+            
+            /* FUENTE RECALIBRADA (Buscamos el límite sin pisarse) */
+            font-size: 40vw; 
+            
             font-weight: bold; 
             display: flex; 
             justify-content: center; 
@@ -40,6 +43,7 @@
             position: relative; 
             border: 1px solid #222;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            overflow: hidden; /* Forzamos a que si un número se asoma, se corte y no pise al otro */
         }
 
         /* Línea estética de reloj flip */
@@ -53,9 +57,6 @@
             background: rgba(0,0,0,0.7); 
             z-index: 2; 
         }
-
-        /* Ocultar etiquetas de texto */
-        .label { display: none; }
     </style>
 </head>
 <body onclick="window.scrollTo(0,1)">
@@ -68,7 +69,7 @@
     <script>
         function update(){
             var d = new Date();
-            var h = d.getHours(); // Formato 24hs por defecto
+            var h = d.getHours(); // Formato 24hs
             var m = d.getMinutes();
             
             // Asegurar formato de dos dígitos
